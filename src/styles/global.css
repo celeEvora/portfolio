@@ -1,1 +1,72 @@
 @import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent-cyan: var(--accent-cyan);
+  --color-accent-turquoise: var(--accent-turquoise);
+  --color-accent-softblue: var(--accent-softblue);
+  --color-accent-lavender: var(--accent-lavender);
+
+  --color-gradient-accent: var(--gradient-accent);
+
+  --shadow-elevated: var(--shadow-elevated);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  --background: oklch(0.14 0.021 264);
+  --surface: oklch(0.185 0.021 263);
+  --elevated: oklch(0.225 0.021 263);
+  --foreground: oklch(0.966 0.005 233);
+  --muted: oklch(0.225 0.021 263);
+  --muted-foreground: oklch(0.72 0.026 250);
+
+  --accent-cyan: oklch(0.68 0.093 220);
+  --accent-turquoise: oklch(0.7 0.116 180);
+  --accent-softblue: oklch(0.75 0.081 254);
+  --accent-lavender: oklch(0.71 0.096 293);
+
+  --gradient-accent: linear-gradient(
+    90deg,
+    var(--accent-cyan),
+    var(--accent-turquoise),
+    var(--accent-softblue),
+    var(--accent-lavender)
+  );
+  --shadow-elevated: 0 24px 80px -32px oklch(0.05 0.02 264 / 90%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01";
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--accent-turquoise) 35%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-turquoise);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}

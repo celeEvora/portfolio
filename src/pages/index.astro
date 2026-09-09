@@ -1,23 +1,24 @@
 ---
-import Layout from '@/layouts/Layout.astro';
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/Hero.astro";
+import Intro from "@/components/Intro.astro";
 ---
 
 <Layout>
   <main>
-    <section id="about" class="flex min-h-screen items-center justify-center">
-      <h1 class="text-4xl font-bold text-white/80">About</h1>
-    </section>
+    <Hero />
 
-    <section id="experience" class="flex min-h-screen items-center justify-center">
+    <Intro />
+
+    <section
+      id="experience"
+      class="flex min-h-screen items-center justify-center"
+    >
       <h1 class="text-4xl font-bold text-white/80">Experience</h1>
     </section>
 
     <section id="work" class="flex min-h-screen items-center justify-center">
       <h1 class="text-4xl font-bold text-white/80">Work</h1>
-    </section>
-
-    <section id="skills" class="flex min-h-screen items-center justify-center">
-      <h1 class="text-4xl font-bold text-white/80">Skills</h1>
     </section>
 
     <section id="contact" class="flex min-h-screen items-center justify-center">

@@ -1,6 +1,10 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Syne:wght@400..800&display=swap");
 @import "tailwindcss";
 
 @theme inline {
+  --font-sans: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-elevated: var(--elevated);
@@ -12,6 +16,8 @@
   --color-accent-turquoise: var(--accent-turquoise);
   --color-accent-softblue: var(--accent-softblue);
   --color-accent-lavender: var(--accent-lavender);
+
+  --color-border: var(--border);
 
   --color-gradient-accent: var(--gradient-accent);
 
@@ -32,6 +38,8 @@
   --accent-turquoise: oklch(0.7 0.116 180);
   --accent-softblue: oklch(0.75 0.081 254);
   --accent-lavender: oklch(0.71 0.096 293);
+
+  --border: oklch(0.5 0.06 275 / 22%);
 
   --gradient-accent: linear-gradient(
     90deg,

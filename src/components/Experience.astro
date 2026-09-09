@@ -1,0 +1,123 @@
+---
+const EXPERIENCE = [
+  {
+    role: "Freelance Web Developer",
+    org: "Independent",
+    meta: "Remote · Aug 2026 — Present",
+    focus: [
+      "Responsive corporate websites",
+      "Astro",
+      "Sanity CMS",
+      "Performance",
+      "Accessibility",
+      "Client collaboration",
+    ],
+  },
+  {
+    role: "Frontend Developer",
+    org: "MCSystems · Freelance Contract",
+    meta: "Remote · Sep 2025 — Nov 2025",
+    focus: [
+      "Customer-facing fintech platform",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "TanStack Query",
+      "Backend API integrations",
+      "User accounts",
+      "Pre-credit application workflows",
+    ],
+  },
+  {
+    role: "Frontend Developer",
+    org: "All-Win Solutions",
+    meta: "Remote · Jul 2024 — Oct 2025",
+    focus: [
+      "Reusable frontend services",
+      "Dynamic UI components",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Backend API integrations",
+      "Agile / Scrum",
+      "Code reviews",
+    ],
+  },
+  {
+    role: "Teaching Assistant — Web Development",
+    org: "Keiser University",
+    meta: "Jan 2024 — Dec 2024",
+    focus: [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React",
+      "Learning materials",
+      "Student mentoring",
+    ],
+  },
+];
+---
+
+<section id="experience" class="relative scroll-mt-24 py-28 lg:py-36">
+  <div class="mx-auto w-full max-w-5xl px-6 lg:px-10">
+    <p
+      class="text-xs uppercase tracking-[0.18em] text-accent-softblue font-mono font-semibold"
+    >
+      Experience <span class="animate-pulse text-accent-lavender">_</span>
+    </p>
+    <h2 class="font-display text-4xl leading-tight sm:text-6xl">
+      Where I've <span class="text-accent-lavender">worked.</span>
+    </h2>
+
+    <div class="relative mt-16 pl-8 sm:pl-12">
+      <div
+        aria-hidden="true"
+        class="absolute top-2 bottom-2 left-0 w-px bg-border"
+      >
+      </div>
+      <div
+        aria-hidden="true"
+        class="absolute top-2 bottom-2 left-0 w-px origin-top"
+        style={{
+          backgroundImage:
+            "linear-gradient(180deg, var(--accent-cyan), var(--accent-turquoise), var(--accent-lavender))",
+        }}
+      >
+      </div>
+
+      <ol class="space-y-14">
+        {
+          EXPERIENCE.map((item, i) => (
+            <li>
+              <article class="group relative -ml-8 rounded-lg px-8 py-4 transition-colors duration-500 hover:bg-surface/50 sm:-ml-12 sm:px-12">
+                <span
+                  aria-hidden="true"
+                  class="absolute top-8 left-0 h-2 w-2 translate-x-[-3.5px] rounded-full bg-elevated ring-1 ring-border transition-all duration-500 group-hover:bg-turquoise group-hover:shadow-[0_0_14px_rgba(13,186,176,0.8)]"
+                />
+                <span
+                  aria-hidden="true"
+                  class="absolute inset-x-8 bottom-0 h-px scale-x-0 opacity-0 transition-all duration-500 group-hover:scale-x-100 group-hover:opacity-100 sm:inset-x-12"
+                  style={{ backgroundImage: "var(--gradient-accent)" }}
+                />
+                <p class="eyebrow">{item.meta}</p>
+                <h3 class="mt-3 text-xl font-semibold tracking-[-0.02em] text-foreground sm:text-2xl font-mono">
+                  {item.role}
+                </h3>
+                <p class="mt-1 text-sm text-muted-foreground">{item.org}</p>
+                <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[0.82rem] text-muted-foreground">
+                  {item.focus.map((f) => (
+                    <li class="flex items-center gap-2">
+                      <span class="h-1 w-1 rounded-full bg-accent-softblue/60" />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>

@@ -1,5 +1,10 @@
 ---
-const { primary = false, href } = Astro.props;
+interface Props {
+  primary?: boolean;
+  href: string;
+}
+
+const { primary = false, href }: Props = Astro.props;
 ---
 
 <a

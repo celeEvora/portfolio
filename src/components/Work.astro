@@ -1,0 +1,102 @@
+---
+import { Image } from "astro:assets";
+import projectOne from "@/assets/img/ilfe-website.png";
+import projectTwo from "@/assets/img/hotel-website.png";
+import projectThree from "@/assets/img/ilfe-website.png";
+
+const projects = [
+  {
+    image: projectOne,
+    number: "01",
+    title: "Project title",
+    description:
+      "A concise description of the challenge, the experience created, and the thoughtful details behind the solution.",
+    stack: ["React", "TypeScript", "Tailwind CSS"],
+    role: "Frontend Development",
+  },
+  {
+    image: projectTwo,
+    number: "02",
+    title: "Project title",
+    description:
+      "A focused case study highlighting interface architecture, performance, and a refined user experience.",
+    stack: ["Astro", "Sanity CMS", "APIs"],
+    role: "Design & Development",
+  },
+  {
+    image: projectThree,
+    number: "03",
+    title: "Project title",
+    description:
+      "An editorial web experience built around responsive systems, accessible interactions, and visual clarity.",
+    stack: ["React", "TanStack Query", "CSS"],
+    role: "Frontend Development",
+  },
+];
+---
+
+<section id="work" class="relative border-t border-border py-28 lg:py-40">
+  <div class="relative mx-auto max-w-5xl px-6 lg:px-10">
+    <div class="mb-20">
+      <p
+        class="mb-4 text-xs uppercase tracking-[0.18em] text-accent-softblue font-mono font-semibold"
+      >
+        Selected Work <span class="text-accent-lavender animate-pulse">_</span>
+      </p>
+      <h2 class="font-display text-4xl sm:text-6xl">Projects</h2>
+    </div>
+    <div class="space-y-28">
+      {
+        projects.map((project, index) => (
+          <article
+            class={`grid items-center gap-9 lg:grid-cols-2 lg:gap-16 ${index % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}
+          >
+            <div class="group relative overflow-hidden rounded-md border border-border">
+              <Image
+                src={project.image}
+                alt="Abstract placeholder preview for a future project"
+                loading="lazy"
+                width={1400}
+                height={900}
+                class="aspect-14/9 w-full object-cover transition duration-700 ease-out group-hover:scale-[1.025]"
+              />
+              <div class="pointer-events-none absolute inset-0 bg-linear-to-t from-background/20 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+            </div>
+            <div>
+              <h3 class="text-3xl sm:text-5xl">{project.title}</h3>
+              <p class="mt-5 max-w-lg leading-7 text-muted-foreground">
+                {project.description}
+              </p>
+              <p class="mt-5 text-sm text-accent-lavender font-mono">
+                {project.role}
+              </p>
+              <div class="mt-7 flex flex-wrap gap-2">
+                {project.stack.map((tech) => (
+                  <span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-muted-foreground transition hover:border-accent-softblue/50 hover:text-foreground">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              <div class="mt-8 flex gap-5">
+                <a
+                  href="#contact"
+                  class="group/link flex items-center gap-2 text-sm text-foreground"
+                >
+                  Live site{" "}
+                  {/* <ArrowUpRight class="size-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" /> */}
+                </a>
+                <a
+                  href="#contact"
+                  class="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+                >
+                  Code
+                  {/* Code <Github class="size-4" /> */}
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

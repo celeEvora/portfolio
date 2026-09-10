@@ -1,38 +1,15 @@
 ---
+import type { Lang } from "@/i18n/ui";
 import { Image } from "astro:assets";
-import projectOne from "@/assets/img/ilfe-website.png";
-import projectTwo from "@/assets/img/hotel-website.png";
-import projectThree from "@/assets/img/ilfe-website.png";
+import { projects, projectsIntro } from "@/data/projects.ts";
+import ArrowUp from "@/assets/svg/arrow-up.svg";
+import Github from "@/assets/svg/github.svg";
 
-const projects = [
-  {
-    image: projectOne,
-    number: "01",
-    title: "Project title",
-    description:
-      "A concise description of the challenge, the experience created, and the thoughtful details behind the solution.",
-    stack: ["React", "TypeScript", "Tailwind CSS"],
-    role: "Frontend Development",
-  },
-  {
-    image: projectTwo,
-    number: "02",
-    title: "Project title",
-    description:
-      "A focused case study highlighting interface architecture, performance, and a refined user experience.",
-    stack: ["Astro", "Sanity CMS", "APIs"],
-    role: "Design & Development",
-  },
-  {
-    image: projectThree,
-    number: "03",
-    title: "Project title",
-    description:
-      "An editorial web experience built around responsive systems, accessible interactions, and visual clarity.",
-    stack: ["React", "TanStack Query", "CSS"],
-    role: "Frontend Development",
-  },
-];
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
 ---
 
 <section id="work" class="relative border-t border-border py-28 lg:py-40">
@@ -41,15 +18,18 @@ const projects = [
       <p
         class="mb-4 text-xs uppercase tracking-[0.18em] text-accent-softblue font-mono font-semibold"
       >
-        Selected Work <span class="text-accent-lavender animate-pulse">_</span>
+        {projectsIntro.label[lang]}
+        <span class="text-accent-lavender animate-pulse"> _</span>
       </p>
-      <h2 class="font-display text-4xl sm:text-6xl">Projects</h2>
+      <h2 class="font-display text-4xl sm:text-6xl">
+        {projectsIntro.heading[lang]}
+      </h2>
     </div>
     <div class="space-y-28">
       {
         projects.map((project, index) => (
           <article
-            class={`grid items-center gap-9 lg:grid-cols-2 lg:gap-16 ${index % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}
+            class={`grid items-center gap-9 lg:grid-cols-2 lg:gap-16 ${index % 2 ? "lg:[&>*:first-child]:order-2 [&>*:first-child]:bg-accent-lavender/10 " : ""}`}
           >
             <div class="group relative overflow-hidden rounded-md border border-border">
               <Image
@@ -65,10 +45,10 @@ const projects = [
             <div>
               <h3 class="text-3xl sm:text-5xl">{project.title}</h3>
               <p class="mt-5 max-w-lg leading-7 text-muted-foreground">
-                {project.description}
+                {project.description[lang]}
               </p>
               <p class="mt-5 text-sm text-accent-lavender font-mono">
-                {project.role}
+                {project.role[lang]}
               </p>
               <div class="mt-7 flex flex-wrap gap-2">
                 {project.stack.map((tech) => (
@@ -78,20 +58,27 @@ const projects = [
                 ))}
               </div>
               <div class="mt-8 flex gap-5">
-                <a
-                  href="#contact"
-                  class="group/link flex items-center gap-2 text-sm text-foreground"
-                >
-                  Live site{" "}
-                  {/* <ArrowUpRight class="size-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" /> */}
-                </a>
-                <a
-                  href="#contact"
-                  class="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
-                >
-                  Code
-                  {/* Code <Github class="size-4" /> */}
-                </a>
+                {project.href && (
+                  <a
+                    href={project.href}
+                    class="group/link flex items-center gap-2 text-sm text-foreground"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Live site{" "}
+                    <ArrowUp class="size-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                  </a>
+                )}
+
+                {project.github && (
+                  <a
+                    href="#contact"
+                    class="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+                  >
+                    Code
+                    <Github class="size-4" />
+                  </a>
+                )}
               </div>
             </div>
           </article>

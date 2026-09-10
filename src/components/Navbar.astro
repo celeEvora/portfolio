@@ -1,10 +1,23 @@
 ---
+import { useTranslations } from "@/i18n/utils";
+import type { Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
 const links = [
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
-  { label: "Work", href: "#work" },
-  { label: "Contact", href: "#contact" },
+  { label: t("nav.about"), href: "#about" },
+  { label: t("nav.experience"), href: "#experience" },
+  { label: t("nav.work"), href: "#work" },
+  { label: t("nav.contact"), href: "#contact" },
 ];
+
+const currentPath = Astro.url.pathname;
+const switchUrl = lang === "en" ? `/es${currentPath}` : currentPath.replace(/^\/es/, "") || "/";
 ---
 
 <header
@@ -44,8 +57,26 @@ const links = [
       </ul>
     </div>
 
-    <div>
-      <span>EN/ES</span>
+    <div class="flex items-center gap-1 text-sm">
+      <a
+        href={switchUrl}
+        class:list={[
+          "font-mono transition-colors",
+          lang === "en"
+            ? "text-foreground font-semibold"
+            : "text-muted-foreground hover:text-foreground",
+        ]}>EN</a
+      >
+      <span class="text-muted-foreground">/</span>
+      <a
+        href={switchUrl}
+        class:list={[
+          "font-mono transition-colors",
+          lang === "es"
+            ? "text-foreground font-semibold"
+            : "text-muted-foreground hover:text-foreground",
+        ]}>ES</a
+      >
     </div>
   </nav>
 </header>

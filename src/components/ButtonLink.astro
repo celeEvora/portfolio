@@ -2,13 +2,18 @@
 interface Props {
   primary?: boolean;
   href: string;
+  target?: "_self" | "_blank" | "_parent" | "_top";
 }
 
-const { primary = false, href }: Props = Astro.props;
+const { primary = false, href, target }: Props = Astro.props;
+
+const rel = target === "_blank" ? "noopener noreferrer" : undefined;
 ---
 
 <a
   href={href}
+  target={target}
+  rel={rel}
   class={primary
     ? "inline-flex items-center gap-2 rounded-md bg-accent-cyan px-6 py-3 text-sm font-semibold text-primary-foreground transition-shadow duration-300 hover:shadow-[0_10px_40px_-12px_rgba(13,186,176,0.7)]"
     : "inline-flex items-center gap-2 rounded-md border border-border px-6 py-3 text-sm font-medium text-foreground transition-colors duration-300 hover:border-lavender/50 hover:bg-elevated"}

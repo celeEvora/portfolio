@@ -1,11 +1,25 @@
+---
+import { useTranslations } from "@/i18n/utils";
+import type { Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
 <footer class="border-t border-border px-5 py-8 sm:px-8 lg:px-12">
   <div
     class="mx-auto flex max-w-7xl flex-col gap-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between"
   >
     <p>
-      <span class="font-display text-foreground">Celeste Evora</span> · Frontend Developer
+      <span class="font-display text-foreground">Celeste Evora</span> · {
+        t("footer.role")
+      }
     </p><p>
-      Designed &amp; built with care <span class="text-lavender">✦</span>
+      {t("footer.tagline")}
     </p>
   </div>
 </footer>

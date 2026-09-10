@@ -1,3 +1,14 @@
+---
+import type { Lang } from "@/i18n/ui";
+import { about } from "@/data/about";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
 <section id="about" class="relative border-t border-border py-28 lg:py-40">
   <div
     class="relative mx-auto grid gap-14 lg:grid-cols-[.7fr_1.3fr] max-w-5xl px-6 lg:px-10"
@@ -6,7 +17,8 @@
       <p
         class="text-xs uppercase tracking-[0.18em] text-accent-softblue font-mono font-semibold"
       >
-        About me <span class="animate-pulse text-accent-lavender">_</span>
+        {about.label[lang]}
+        <span class="animate-pulse text-accent-lavender"> _</span>
       </p>
 
       <div>
@@ -17,67 +29,30 @@
         </p>
 
         <div class="space-y-5">
-          <div>
-            <p
-              class="text-[10px] font-medium uppercase tracking-widest text-accent-lavender/70 mb-2"
-            >
-              Frontend
-            </p>
-            <p class="text-sm text-muted-foreground leading-relaxed">
-              React · TypeScript · Astro · Tailwind CSS
-            </p>
-          </div>
-
-          <div>
-            <p
-              class="text-[10px] font-medium uppercase tracking-widest text-accent-lavender/70 mb-2"
-            >
-              Data & APIs
-            </p>
-            <p class="text-sm text-muted-foreground leading-relaxed">
-              TanStack Query · REST APIs
-            </p>
-          </div>
-
-          <div>
-            <p
-              class="text-[10px] font-medium uppercase tracking-widest text-accent-lavender/70 mb-2"
-            >
-              CMS & Backend
-            </p>
-            <p class="text-sm text-muted-foreground leading-relaxed">
-              Sanity · Node.js
-            </p>
-          </div>
-
-          <div>
-            <p
-              class="text-[10px] font-medium uppercase tracking-widest text-accent-lavender/70 mb-2"
-            >
-              Other
-            </p>
-            <p class="text-sm text-muted-foreground leading-relaxed">
-              Git · PostgreSQL · AWS
-            </p>
-          </div>
+          {
+            about.toolkit.map((category) => (
+              <div>
+                <p class="text-[10px] font-medium uppercase tracking-widest text-accent-lavender/70 mb-2">
+                  {category.name}
+                </p>
+                <p class="text-sm text-muted-foreground leading-relaxed">
+                  {category.items.join(" · ")}
+                </p>
+              </div>
+            ))
+          }
         </div>
       </div>
     </div>
     <div>
       <h2 class="font-display text-4xl leading-tight sm:text-6xl">
-        I build with <span class="text-accent-lavender"
-          >clarity, care, and attention to detail.</span
-        >
+        {about.headingStart[lang]}
+        <span class="text-accent-lavender"> {about.headingAccent[lang]}</span>
       </h2>
 
       <div class="mt-10 text-muted-foreground">
         <p class="leading-7 text-lg">
-          I'm a Frontend Developer with over 1.5 years of experience building
-          responsive, accessible, and polished interfaces. I care about the
-          small decisions that make a product easier to use and the technical
-          choices that keep it maintainable as it grows. I also enjoy using
-          AI-assisted development tools as part of my workflow, while staying
-          focused on code quality, clarity, and thoughtful implementation.
+          {about.bio[lang]}
         </p>
       </div>
     </div>

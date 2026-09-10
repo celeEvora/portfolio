@@ -1,5 +1,14 @@
 ---
 import ButtonLink from "@/components/ButtonLink.astro";
+import { useTranslations } from "@/i18n/utils";
+import type { Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 <section id="top" class="relative isolate overflow-hidden">
@@ -30,27 +39,23 @@ import ButtonLink from "@/components/ButtonLink.astro";
     <p
       class="mt-6 text-lg font-medium tracking-[-0.01em] text-white sm:text-xl font-mono"
     >
-      Frontend Developer <span class="animate-pulse text-accent-lavender"
-        >_</span
-      >
+      {t("hero.role")} <span class="animate-pulse text-accent-lavender">_</span>
     </p>
 
     <div
       class="mt-8 max-w-xl space-y-3 text-lg leading-relaxed text-muted-foreground"
     >
       <p class="text-foreground/85">
-        I build thoughtful, accessible and high-performance web experiences.
+        {t("hero.heading")}
       </p>
       <p>
-        Working daily with React, TypeScript and Astro, integrating REST APIs
-        and headless CMS platforms into interfaces that stay fast and
-        maintainable as they grow.
+        {t("hero.description")}
       </p>
     </div>
 
     <div class="mt-11 flex flex-wrap items-center gap-3">
-      <ButtonLink primary href="#work"> View my work </ButtonLink>
-      <ButtonLink href="#contact"> Contact me </ButtonLink>
+      <ButtonLink primary href="#work"> {t("hero.ctaWork")} </ButtonLink>
+      <ButtonLink href="#contact"> {t("hero.ctaContact")} </ButtonLink>
     </div>
   </div>
 </section>

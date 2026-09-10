@@ -1,0 +1,10 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Portfolio from "@/components/Portfolio.astro";
+
+const lang = Astro.currentLocale ?? "en";
+---
+
+<Layout lang={lang}>
+  <Portfolio lang={lang} />
+</Layout>

@@ -1,62 +1,21 @@
 ---
-const EXPERIENCE = [
-  {
-    role: "Freelance Web Developer",
-    org: "Independent",
-    meta: "Remote · Aug 2026 — Present",
-    focus: [
-      "Responsive corporate websites",
-      "Astro",
-      "Sanity CMS",
-      "Performance",
-      "Accessibility",
-      "Client collaboration",
-    ],
-  },
-  {
-    role: "Frontend Developer",
-    org: "MCSystems · Freelance Contract",
-    meta: "Remote · Sep 2025 — Nov 2025",
-    focus: [
-      "Customer-facing fintech platform",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "TanStack Query",
-      "Backend API integrations",
-      "User accounts",
-      "Pre-credit application workflows",
-    ],
-  },
-  {
-    role: "Frontend Developer",
-    org: "All-Win Solutions",
-    meta: "Remote · Jul 2024 — Oct 2025",
-    focus: [
-      "Reusable frontend services",
-      "Dynamic UI components",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Backend API integrations",
-      "Agile / Scrum",
-      "Code reviews",
-    ],
-  },
-  {
-    role: "Teaching Assistant — Web Development",
-    org: "Keiser University",
-    meta: "Jan 2024 — Dec 2024",
-    focus: [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "React",
-      "Learning materials",
-      "Student mentoring",
-    ],
-  },
-];
+import type { Lang } from "@/i18n/ui";
+import {
+  experiences,
+  type FocusItem,
+  experienceIntro,
+} from "@/data/experience";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+function getFocusLabel(item: FocusItem): string {
+  if (typeof item === "string") return item;
+  return item[lang];
+}
 ---
 
 <section id="experience" class="relative scroll-mt-24 py-28 lg:py-36">
@@ -64,10 +23,14 @@ const EXPERIENCE = [
     <p
       class="text-xs uppercase tracking-[0.18em] text-accent-softblue font-mono font-semibold"
     >
-      Experience <span class="animate-pulse text-accent-lavender">_</span>
+      {experienceIntro.label[lang]}
+      <span class="animate-pulse text-accent-lavender"> _</span>
     </p>
     <h2 class="font-display text-4xl leading-tight sm:text-6xl">
-      Where I've <span class="text-accent-lavender">worked.</span>
+      {experienceIntro.headingStart[lang]}{" "}
+      <span class="text-accent-lavender"
+        >{experienceIntro.headingAccent[lang]}</span
+      >
     </h2>
 
     <div class="relative mt-16 pl-8 sm:pl-12">
@@ -88,7 +51,7 @@ const EXPERIENCE = [
 
       <ol class="space-y-14">
         {
-          EXPERIENCE.map((item, i) => (
+          experiences.map((item, i) => (
             <li>
               <article class="group relative -ml-8 rounded-lg px-8 py-4 transition-colors duration-500 hover:bg-surface/50 sm:-ml-12 sm:px-12">
                 <span
@@ -109,7 +72,7 @@ const EXPERIENCE = [
                   {item.focus.map((f) => (
                     <li class="flex items-center gap-2">
                       <span class="h-1 w-1 rounded-full bg-accent-softblue/60" />
-                      {f}
+                      {getFocusLabel(f)}
                     </li>
                   ))}
                 </ul>

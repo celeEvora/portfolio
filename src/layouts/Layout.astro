@@ -1,10 +1,19 @@
 ---
 import "../styles/global.css";
 import Navbar from "@/components/Navbar.astro";
+import { useTranslations } from "@/i18n/utils";
+import type { Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
@@ -14,10 +23,10 @@ import Navbar from "@/components/Navbar.astro";
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="generator" content={Astro.generator} />
-    <title>Celeste Evora - Portfolio</title>
+    <title>{t("layout.title")}</title>
   </head>
   <body>
-    <Navbar />
+    <Navbar lang={lang} />
     <slot />
   </body>
 </html>

@@ -1,5 +1,14 @@
 ---
 import ButtonLink from "@/components/ButtonLink.astro";
+import { useTranslations } from "@/i18n/utils";
+import type { Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 <section
@@ -15,21 +24,26 @@ import ButtonLink from "@/components/ButtonLink.astro";
     <p
       class="text-xs uppercase tracking-[0.18em] text-accent-softblue font-mono font-semibold"
     >
-      Contact <span class="animate-pulse text-accent-lavender">_</span>
+      {t("contact.label")}
+      <span class="animate-pulse text-accent-lavender"> _</span>
     </p>
     <h2 class="font-display text-5xl leading-tight text-balance sm:text-7xl">
-      Let's <span class="text-accent-lavender">talk.</span>
+      {t("contact.heading")}
     </h2>
     <p class="mx-auto mt-7 max-w-xl leading-7 text-muted-foreground text-xl">
-      Whether you're hiring, collaborating, or bringing a thoughtful idea to
-      life, I'd love to hear what you're working on.
+      {t("contact.description")}
     </p>
     <div class="mt-10 flex flex-wrap justify-center gap-3">
-      <ButtonLink href="mailto:">Send me an email </ButtonLink>
-      <ButtonLink href="https://www.linkedin.com/in/yourprofile"
-        >LinkedIn</ButtonLink
+      <ButtonLink href="mailto:celeste.melissa.evora@gmail.com"
+        >{t("contact.emailCta")}</ButtonLink
       >
-      <ButtonLink href="https://github.com/yourprofile"> GitHub</ButtonLink>
+      <ButtonLink
+        href="https://www.linkedin.com/in/celesteevora"
+        target="_blank">LinkedIn</ButtonLink
+      >
+      <ButtonLink href="https://github.com/celeEvora" target="_blank">
+        GitHub</ButtonLink
+      >
     </div>
   </div>
 </section>

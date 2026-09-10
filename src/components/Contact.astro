@@ -1,7 +1,9 @@
 ---
-import ButtonLink from "@/components/ButtonLink.astro";
-import { useTranslations } from "@/i18n/utils";
 import type { Lang } from "@/i18n/ui";
+import { useTranslations } from "@/i18n/utils";
+import ButtonLink from "@/components/ButtonLink.astro";
+import Github from "@/assets/svg/github.svg";
+import LinkedIn from "@/assets/svg/linkedin.svg";
 
 interface Props {
   lang: Lang;
@@ -17,7 +19,12 @@ const t = useTranslations(lang);
 >
   <div
     aria-hidden
-    class="absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-lavender/[0.07] blur-[100px]"
+    class="absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-lavender/9 blur-[100px]"
+  >
+  </div>
+  <div
+    aria-hidden
+    class="absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-accent-cyan/5 blur-[100px]"
   >
   </div>
   <div class="relative mx-auto max-w-5xl text-center">
@@ -39,9 +46,13 @@ const t = useTranslations(lang);
       >
       <ButtonLink
         href="https://www.linkedin.com/in/celesteevora"
-        target="_blank">LinkedIn</ButtonLink
+        target="_blank"
+      >
+        <LinkedIn class="size-4" />
+        LinkedIn</ButtonLink
       >
       <ButtonLink href="https://github.com/celeEvora" target="_blank">
+        <Github class="size-4" />
         GitHub</ButtonLink
       >
     </div>

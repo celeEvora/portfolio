@@ -14,12 +14,12 @@ const t = useTranslations(lang);
 <section id="top" class="relative isolate overflow-hidden">
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute -top-10 -left-40 h-104 w-104 rounded-full bg-accent-cyan/10 blur-[120px]"
+    class="pointer-events-none absolute -top-10 -left-40 h-104 w-104 rounded-full bg-accent-cyan/10 blur-[120px] hidden lg:block"
   >
   </div>
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute top-1/3 -right-10 h-96 w-[24rem] rounded-full bg-accent-lavender/10 blur-[130px]"
+    class="pointer-events-none absolute top-1/3 -right-10 h-96 w-[24rem] rounded-full bg-accent-lavender/10 blur-[120px] hidden lg:block"
   >
   </div>
 
@@ -39,7 +39,8 @@ const t = useTranslations(lang);
     <p
       class="mt-6 text-lg font-medium tracking-[-0.01em] text-white sm:text-xl font-mono"
     >
-      {t("hero.role")} <span class="animate-pulse text-accent-lavender">_</span>
+      {t("hero.role")}
+      <span class="animate-pulse text-accent-lavender">_</span>
     </p>
 
     <div

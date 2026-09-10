@@ -4,6 +4,7 @@ import projectTwo from "@/assets/img/hotel-website.png";
 
 export interface Project {
   image: ImageMetadata;
+  alt: LocalizedText;
   title: string;
   description: LocalizedText;
   stack: string[];
@@ -41,6 +42,10 @@ export const projectsIntro: ProjectIntro = {
 export const projects: Project[] = [
   {
     image: projectOne,
+    alt: {
+      en: "Screenshot of the ILFE website homepage",
+      es: "Captura de pantalla del sitio web de ILFE",
+    },
     title: "ILFE Website",
 
     description: {
@@ -60,6 +65,10 @@ export const projects: Project[] = [
 
   {
     image: projectTwo,
+    alt: {
+      en: "Screenshot of the Hotel San José Matagalpa booking platform",
+      es: "Captura de pantalla de la plataforma de reservas del Hotel San José Matagalpa",
+    },
     title: "Hotel San José Matagalpa",
 
     description: {

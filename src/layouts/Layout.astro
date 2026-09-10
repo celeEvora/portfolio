@@ -10,6 +10,9 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+
+const canonicalUrl = new URL(lang === "en" ? "/" : `/${lang}/`, Astro.site)
+  .href;
 ---
 
 <!doctype html>
@@ -23,6 +26,19 @@ const t = useTranslations(lang);
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={t("layout.description")} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={new URL("/", Astro.site).href} />
+    <link
+      rel="alternate"
+      hreflang="es"
+      href={new URL("/es/", Astro.site).href}
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={new URL("/", Astro.site).href}
+    />
     <title>{t("layout.title")}</title>
   </head>
   <body>

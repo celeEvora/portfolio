@@ -37,6 +37,8 @@ export const ui = {
     "footer.tagline": "Built with Astro & TypeScript",
 
     "layout.title": "Celeste Evora - Portfolio",
+    "layout.description":
+      "Portfolio of Celeste Evora — Web Developer specializing in accessible, high-performance web experiences.",
   },
 
   es: {
@@ -70,6 +72,8 @@ export const ui = {
     "footer.tagline": "Construido con Astro y TypeScript",
 
     "layout.title": "Celeste Evora - Portafolio",
+    "layout.description":
+      "Portafolio de Celeste Evora — Desarrolladora Web especializada en experiencias web accesibles y de alto rendimiento.",
   },
 } as const;
 

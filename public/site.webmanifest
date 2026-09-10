@@ -1,6 +1,8 @@
 {
   "name": "Celeste Evora - Portfolio",
   "short_name": "CE",
+  "description": "Portfolio of Celeste Evora — Web Developer",
+  "start_url": "/",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",

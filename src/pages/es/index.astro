@@ -1,9 +1,10 @@
 ---
 import type { Lang } from "@/i18n/ui";
+import { defaultLang } from "@/i18n/ui";
 import Layout from "@/layouts/Layout.astro";
 import Portfolio from "@/components/Portfolio.astro";
 
-const lang: Lang = "es";
+const lang = (Astro.currentLocale ?? defaultLang) as Lang;
 ---
 
 <Layout lang={lang}>

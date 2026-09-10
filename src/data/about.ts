@@ -47,7 +47,7 @@ export const about: AboutData = {
     },
     {
       name: "AI Tools",
-      items: ["Opencode", "Claude Code"],
+      items: ["Opencode", "Claude Code", "Codex"],
     },
   ],
 };

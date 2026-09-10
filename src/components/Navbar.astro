@@ -1,6 +1,8 @@
 ---
-import { useTranslations } from "@/i18n/utils";
 import type { Lang } from "@/i18n/ui";
+import { Image } from "astro:assets";
+import { useTranslations } from "@/i18n/utils";
+import logo from "@/assets/img/logo-clear.webp";
 
 interface Props {
   lang: Lang;
@@ -17,7 +19,8 @@ const links = [
 ];
 
 const currentPath = Astro.url.pathname;
-const switchUrl = lang === "en" ? `/es${currentPath}` : currentPath.replace(/^\/es/, "") || "/";
+const switchUrl =
+  lang === "en" ? `/es${currentPath}` : currentPath.replace(/^\/es/, "") || "/";
 ---
 
 <header
@@ -32,10 +35,7 @@ const switchUrl = lang === "en" ? `/es${currentPath}` : currentPath.replace(/^\/
       href="#top"
       class="group flex items-center gap-2 text-sm font-semibold tracking-[-0.01em]"
     >
-      <span class="text-foreground">CE</span>
-      <span
-        class="h-1.5 w-1.5 rounded-full bg-turquoise transition-transform duration-300 group-hover:scale-125"
-      ></span>
+      <Image src={logo} alt="Logo" class="size-6" />
     </a>
 
     <div class="flex items-center gap-1 sm:gap-2">

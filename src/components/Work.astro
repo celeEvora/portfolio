@@ -80,7 +80,7 @@ const { lang } = Astro.props;
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Live site{" "}
+                    {projectsIntro.linkLabel[lang]}{" "}
                     <ArrowUp class="size-4 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
                   </a>
                 )}
@@ -90,8 +90,7 @@ const { lang } = Astro.props;
                     href="#contact"
                     class="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
                   >
-                    Code
-                    <Github class="size-4" />
+                    {projectsIntro.githubLabel[lang]} <Github class="size-4" />
                   </a>
                 )}
               </div>

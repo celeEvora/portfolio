@@ -16,6 +16,8 @@ export interface Project {
 export interface ProjectIntro {
   heading: LocalizedText;
   label: LocalizedText;
+  githubLabel: LocalizedText;
+  linkLabel: LocalizedText;
 }
 
 export const projectsIntro: ProjectIntro = {
@@ -27,6 +29,14 @@ export const projectsIntro: ProjectIntro = {
     en: "A bit of what I do",
     es: "Un poco de lo que hago",
   },
+  githubLabel: {
+    en: "Code",
+    es: "Código",
+  },
+  linkLabel: {
+    en: "Visit",
+    es: "Visitar",
+  },
 };
 
 export const projects: Project[] = [
@@ -35,8 +45,8 @@ export const projects: Project[] = [
     title: "ILFE Website",
 
     description: {
-      en: 'Official website for Iglesia Luterana "Fe y Esperanza", designed and developed from end to end. The site presents the organization, its work and community, with dynamic blog and events content managed through Sanity CMS.',
-      es: 'Sitio web oficial de la Iglesia Luterana "Fe y Esperanza", diseñado y desarrollado de principio a fin. El sitio presenta la organización, su trabajo y comunidad, con contenido dinámico de blog y eventos administrado mediante Sanity CMS.',
+      en: 'Official website for Iglesia Luterana "Fe y Esperanza", designed and developed from end to end. The site presents the organization, its work and community, with dynamic blog and events content managed through CMS.',
+      es: 'Sitio web oficial de la Iglesia Luterana "Fe y Esperanza", diseñado y desarrollado de principio a fin. El sitio presenta la organización, su trabajo y comunidad, con contenido dinámico de blog y eventos administrado mediante CMS.',
     },
 
     role: {

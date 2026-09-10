@@ -13,7 +13,10 @@ const { lang } = Astro.props;
   <div
     class="relative mx-auto grid gap-14 lg:grid-cols-[.7fr_1.3fr] max-w-5xl px-6 lg:px-10"
   >
-    <div class="flex flex-col justify-between gap-10 lg:gap-20">
+    <div
+      class="flex flex-col justify-between gap-10 lg:gap-20"
+      data-reveal-left
+    >
       <p
         class="text-xs uppercase tracking-[0.18em] text-accent-softblue font-mono font-semibold"
       >
@@ -45,7 +48,7 @@ const { lang } = Astro.props;
       </div>
     </div>
 
-    <div>
+    <div data-reveal>
       <h2 class="font-display text-4xl leading-tight sm:text-6xl">
         {about.headingStart[lang]}
         <span class="text-accent-lavender"> {about.headingAccent[lang]}</span>

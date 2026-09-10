@@ -29,7 +29,7 @@ const { lang } = Astro.props;
   >
   </div>
   <div class="relative mx-auto max-w-5xl px-6 lg:px-10">
-    <div class="mb-20">
+    <div class="mb-20" data-reveal>
       <p
         class="mb-4 text-xs uppercase tracking-[0.18em] text-accent-softblue font-mono font-semibold"
       >
@@ -44,6 +44,7 @@ const { lang } = Astro.props;
       {
         projects.map((project, index) => (
           <article
+            data-reveal
             class={`grid items-center gap-9 lg:grid-cols-2 lg:gap-16 ${index % 2 ? "lg:[&>*:first-child]:order-2 [&>*:first-child]:bg-accent-lavender/10 " : ""}`}
           >
             <div class="group relative overflow-hidden rounded-md border border-border">
@@ -76,6 +77,7 @@ const { lang } = Astro.props;
                 {project.href && (
                   <a
                     href={project.href}
+                    aria-label={project.hrefAria[lang]}
                     class="group/link flex items-center gap-2 text-sm text-foreground"
                     target="_blank"
                     rel="noopener noreferrer"

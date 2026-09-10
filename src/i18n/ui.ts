@@ -12,7 +12,7 @@ export const ui = {
     "nav.work": "Work",
     "nav.contact": "Contact",
 
-    "hero.role": "Web Developer",
+    "hero.role": "Software Engineer · Web Developer",
     "hero.heading":
       "I build thoughtful, accessible, and high-performance web experiences.",
     "hero.description":
@@ -33,7 +33,7 @@ export const ui = {
       "If you're hiring, collaborating, or just want to connect, I'd be happy to hear from you.",
     "contact.emailCta": "Send me an email",
 
-    "footer.role": "Web Developer",
+    "footer.role": "Software Engineer · Web Developer",
     "footer.tagline": "Built with Astro & TypeScript",
 
     "layout.title": "Celeste Evora - Portfolio",
@@ -47,7 +47,7 @@ export const ui = {
     "nav.work": "Proyectos",
     "nav.contact": "Contacto",
 
-    "hero.role": "Desarrolladora Web",
+    "hero.role": "Ingeniera de Software · Desarrolladora Web",
     "hero.heading":
       "Creo experiencias web accesibles, de alto rendimiento y bien pensadas.",
     "hero.description":
@@ -68,7 +68,7 @@ export const ui = {
       "Si estás contratando, colaborando o simplemente quieres conectar, me encantaría saber de ti.",
     "contact.emailCta": "Envíame un correo",
 
-    "footer.role": "Web Developer",
+    "footer.role": "Software Engineer · Web Developer",
     "footer.tagline": "Construido con Astro y TypeScript",
 
     "layout.title": "Celeste Evora - Portafolio",

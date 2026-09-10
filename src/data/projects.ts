@@ -11,6 +11,7 @@ export interface Project {
   role: LocalizedText;
   href?: string;
   github?: string;
+  hrefAria: LocalizedText;
 }
 
 export interface ProjectIntro {
@@ -61,6 +62,10 @@ export const projects: Project[] = [
     stack: ["Astro", "TypeScript", "Tailwind CSS", "Sanity CMS"],
 
     href: "https://ilfe-website.pages.dev/",
+    hrefAria: {
+      en: "Visit the ILFE website",
+      es: "Visitar el sitio web de ILFE",
+    },
   },
 
   {
@@ -84,5 +89,9 @@ export const projects: Project[] = [
     stack: ["React", "TypeScript", "Tailwind CSS", "React Router", "SWR"],
 
     href: "https://hotelsanjosematagalpa.com/",
+    hrefAria: {
+      en: "Visit the Hotel San José Matagalpa website",
+      es: "Visitar el sitio web del Hotel San José Matagalpa",
+    },
   },
 ];

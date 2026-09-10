@@ -51,6 +51,8 @@
     var(--accent-lavender)
   );
   --shadow-elevated: 0 24px 80px -32px oklch(0.05 0.02 264 / 90%);
+
+  --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -116,5 +118,62 @@
 @keyframes reveal-outline {
   to {
     clip-path: inset(0 0 0 0);
+  }
+}
+
+html.js [data-reveal],
+html.js [data-reveal-left] {
+  opacity: 0;
+
+  transition:
+    opacity 0.7s var(--ease-out-smooth),
+    transform 0.7s var(--ease-out-smooth);
+}
+
+html.js [data-reveal] {
+  transform: translateY(24px);
+}
+
+html.js [data-reveal-left] {
+  transform: translateX(-24px);
+}
+
+html.js [data-reveal].revealed,
+html.js [data-reveal-left].revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s var(--ease-out-smooth) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal],
+  html.js [data-reveal-left] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .animate-fade-up {
+    animation: none;
+  }
+
+  .outline-name {
+    clip-path: none;
+    animation: none;
   }
 }

@@ -50,8 +50,8 @@ export const projects: Project[] = [
     title: "ILFE Website",
 
     description: {
-      en: 'Official website for Iglesia Luterana "Fe y Esperanza", designed and developed from end to end. The site presents the organization, its work and community, with dynamic blog and events content managed through CMS.',
-      es: 'Sitio web oficial de la Iglesia Luterana "Fe y Esperanza", diseñado y desarrollado de principio a fin. El sitio presenta la organización, su trabajo y comunidad, con contenido dinámico de blog y eventos administrado mediante CMS.',
+      en: "A modern, responsive website designed and developed for a church community. The site presents the organization, its work and community, with dynamic blog and events content managed through CMS.",
+      es: "Un sitio web moderno y responsivo diseñado y desarrollado para una comunidad religiosa. El sitio presenta la organización, su trabajo y comunidad, con contenido dinámico de blog y eventos administrado mediante CMS.",
     },
 
     role: {

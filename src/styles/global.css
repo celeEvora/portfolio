@@ -1,8 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Syne:wght@400..800&display=swap");
+@import "@fontsource-variable/syne";
+@import "@fontsource/space-mono/400.css";
+@import "@fontsource/space-mono/700.css";
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Syne Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-background: var(--background);

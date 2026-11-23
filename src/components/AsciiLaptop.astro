@@ -1,0 +1,21 @@
+---
+---
+
+<div
+  aria-hidden="true"
+  data-ascii-laptop
+  class="absolute top-1/2 -right-10 xl:-right-20 hidden translate-y-[-62%] cursor-pointer select-none lg:block"
+  title="click!"
+>
+  <pre
+    id="ascii-laptop"
+    class="m-0 font-mono text-accent-cyan/80 leading-none whitespace-pre text-[clamp(8px,0.95vw,12px)]"
+  ></pre>
+</div>
+
+<script>
+  import { initAsciiLaptop } from "@/scripts/asciiLaptop";
+
+  const pre = document.getElementById("ascii-laptop");
+  if (pre) initAsciiLaptop(pre);
+</script>

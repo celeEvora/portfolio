@@ -1,5 +1,6 @@
 ---
 import ButtonLink from "@/components/ButtonLink.astro";
+import AsciiLaptop from "@/components/AsciiLaptop.astro";
 import { useTranslations } from "@/i18n/utils";
 import type { Lang } from "@/i18n/ui";
 
@@ -15,44 +16,40 @@ const t = useTranslations(lang);
   <div
     aria-hidden="true"
     class="pointer-events-none absolute -top-10 -left-40 h-104 w-104 rounded-full bg-accent-cyan/10 blur-[120px] hidden lg:block"
-  >
-  </div>
+  ></div>
   <div
     aria-hidden="true"
     class="pointer-events-none absolute top-1/3 -right-10 h-96 w-[24rem] rounded-full bg-accent-lavender/10 blur-[120px] hidden lg:block"
-  >
+  ></div>
+
+  <div class="pointer-events-none absolute inset-0 mx-auto w-full max-w-5xl px-6 lg:px-10">
+    <div class="pointer-events-auto relative h-full">
+      <AsciiLaptop />
+    </div>
   </div>
 
-  <div
-    class="mx-auto min-h-svh w-full max-w-5xl justify-center px-6 pt-28 pb-20 flex flex-col lg:px-10"
-  >
-    <h1
-      class="mt-8 text-[clamp(3.5rem,16vw,10.5rem)] leading-[0.95] font-semibold tracking-[-0.04em]"
-    >
-      <span class="name-solid">Celeste</span><br />
+  <div class="relative mx-auto min-h-svh w-full max-w-5xl justify-center px-6 pt-28 pb-20 flex flex-col lg:px-10">
+    <h1 class="mt-8 text-[clamp(3.5rem,16vw,9rem)] leading-[0.95] font-semibold tracking-[-0.04em]">
+      <span class="name-solid">Celeste</span>
+      <br />
       <span class="outline-name">Evora</span>
     </h1>
 
-    <p
-      class="mt-6 text-lg font-medium tracking-[-0.01em] text-foreground sm:text-xl font-mono"
-    >
+    <p class="mt-6 text-lg font-medium tracking-[-0.01em] text-foreground sm:text-xl font-mono">
       {t("hero.role")}
       <span class="animate-pulse text-accent-lavender"> _</span>
     </p>
 
-    <div
-      class="mt-8 max-w-xl space-y-3 text-lg leading-relaxed text-muted-foreground"
-    >
-      <p class="text-foreground/85">
-        {t("hero.heading")}
-      </p>
-      <p>
-        {t("hero.description")}
-      </p>
+    <div class="mt-8 max-w-xl space-y-3 text-lg leading-relaxed text-muted-foreground">
+      <p class="text-foreground/85">{t("hero.heading")}</p>
+      <p>{t("hero.description")}</p>
     </div>
 
     <div class="mt-11 flex flex-wrap items-center gap-3">
-      <ButtonLink primary href="#work"> {t("hero.ctaWork")} </ButtonLink>
+      <ButtonLink primary href="#work">
+        {" "}
+        {t("hero.ctaWork")}{" "}
+      </ButtonLink>
       <ButtonLink href="#contact"> {t("hero.ctaContact")} </ButtonLink>
     </div>
   </div>

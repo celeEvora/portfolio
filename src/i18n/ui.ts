@@ -11,7 +11,6 @@ export const ui = {
     "nav.experience": "Experience",
     "nav.work": "Work",
     "nav.contact": "Contact",
-    "nav.theme": "Toggle light/dark theme",
 
     "hero.role": "Software Engineer · Web Developer",
     "hero.heading":
@@ -47,7 +46,6 @@ export const ui = {
     "nav.experience": "Experiencia",
     "nav.work": "Proyectos",
     "nav.contact": "Contacto",
-    "nav.theme": "Cambiar tema claro/oscuro",
 
     "hero.role": "Ingeniera de Software · Desarrolladora Web",
     "hero.heading":

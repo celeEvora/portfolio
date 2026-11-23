@@ -118,9 +118,8 @@ function party() {
   if (partying) return;
   partying = true;
   const root = document.documentElement;
-  const light = () => root.dataset.theme === "light";
   const color = (h: number) =>
-    `oklch(${light() ? 0.5 : 0.88} 0.22 ${h % 360})`;
+    `oklch(0.88 0.22 ${h % 360})`;
   const start = performance.now();
   const duration = 6000;
 

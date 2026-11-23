@@ -21,7 +21,7 @@ const KIND: number[] = []; // 0 = normal, 1 = blinking cursor
 const MAT: number[] = []; // colour id, see COLORS
 
 // 0 = inherit (body, particles), then flat colours
-const COLORS = ["", "#fde047", "#c4b5fd", "#f9a8d4"];
+const COLORS = ["", "#fde047", "var(--accent-lavender)", "#f9a8d4"];
 const YELLOW = 1;
 const LAVENDER = 2;
 const PINK = 3;

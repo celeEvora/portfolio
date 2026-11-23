@@ -14,9 +14,10 @@ const rel = target === "_blank" ? "noopener noreferrer" : undefined;
   href={href}
   target={target}
   rel={rel}
+  data-magnetic
   class={primary
-    ? "inline-flex items-center gap-2 rounded-md bg-accent-cyan px-6 py-3 text-sm font-semibold text-primary-foreground transition-shadow duration-300 hover:shadow-[0_10px_40px_-12px_rgba(13,186,176,0.7)]"
-    : "inline-flex items-center gap-2 rounded-md border border-border px-6 py-3 text-sm font-medium text-foreground transition-colors duration-300 hover:border-lavender/50 hover:bg-elevated"}
+    ? "inline-flex items-center gap-2 rounded-md bg-accent-cyan px-6 py-3 text-sm font-semibold text-primary-foreground transition-shadow duration-300 hover:shadow-[0_10px_40px_-12px_var(--accent)]"
+    : "inline-flex items-center gap-2 rounded-md border border-border px-6 py-3 text-sm font-medium text-foreground transition-colors duration-300 hover:border-accent/60 hover:bg-elevated"}
 >
   <slot />
 </a>

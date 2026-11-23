@@ -1,6 +1,7 @@
 ---
 import type { Lang } from "@/i18n/ui";
 import Hero from "@/components/Hero.astro";
+import Marquee from "@/components/Marquee.astro";
 import Intro from "@/components/Intro.astro";
 import Experience from "@/components/Experience.astro";
 import Work from "@/components/Work.astro";
@@ -17,6 +18,8 @@ const { lang } = Astro.props;
 <main>
   <Hero lang={lang} />
 
+  <Marquee />
+
   <Intro lang={lang} />
 
   <Experience lang={lang} />
@@ -30,4 +33,5 @@ const { lang } = Astro.props;
 
 <script>
   import "@/scripts/reveal";
+  import "@/scripts/interactions";
 </script>

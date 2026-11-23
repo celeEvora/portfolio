@@ -27,14 +27,14 @@ const t = useTranslations(lang);
     class="mx-auto min-h-svh w-full max-w-5xl justify-center px-6 pt-28 pb-20 flex flex-col lg:px-10"
   >
     <h1
-      class="mt-8 max-w-4xl text-7xl md:text-9xl leading-[0.98] font-semibold tracking-[-0.035em]"
+      class="mt-8 text-[clamp(3.5rem,16vw,10.5rem)] leading-[0.95] font-semibold tracking-[-0.04em]"
     >
-      Celeste{" "}
+      <span class="name-solid">Celeste</span><br />
       <span class="outline-name">Evora</span>
     </h1>
 
     <p
-      class="mt-6 text-lg font-medium tracking-[-0.01em] text-white sm:text-xl font-mono"
+      class="mt-6 text-lg font-medium tracking-[-0.01em] text-foreground sm:text-xl font-mono"
     >
       {t("hero.role")}
       <span class="animate-pulse text-accent-lavender"> _</span>

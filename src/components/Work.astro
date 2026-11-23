@@ -31,7 +31,7 @@ const { lang } = Astro.props;
   <div class="relative mx-auto max-w-5xl px-6 lg:px-10">
     <div class="mb-20" data-reveal>
       <p
-        class="mb-4 text-xs uppercase tracking-[0.18em] text-accent-softblue font-mono font-semibold"
+        class="tag-label mb-4 text-xs uppercase tracking-[0.18em] text-accent-softblue font-mono font-semibold"
       >
         {projectsIntro.label[lang]}
         <span class="text-accent-lavender animate-pulse"> _</span>
@@ -47,7 +47,7 @@ const { lang } = Astro.props;
             data-reveal
             class={`grid items-center gap-9 lg:grid-cols-2 lg:gap-16 ${index % 2 ? "lg:[&>*:first-child]:order-2 [&>*:first-child]:bg-accent-lavender/10 " : ""}`}
           >
-            <div class="group relative overflow-hidden rounded-md border border-border">
+            <div data-tilt class="group relative overflow-hidden rounded-md border border-border">
               <Image
                 src={project.image}
                 alt={project.alt[lang]}

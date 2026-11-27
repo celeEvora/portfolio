@@ -1,6 +1,7 @@
 import type { LocalizedText } from "@/i18n/ui";
 import projectOne from "@/assets/img/ilfe-website.png";
 import projectTwo from "@/assets/img/hotel-website.png";
+import projectThree from "@/assets/img/insesa-website.png";
 
 export interface Project {
   image: ImageMetadata;
@@ -92,6 +93,33 @@ export const projects: Project[] = [
     hrefAria: {
       en: "Visit the Hotel San José Matagalpa website",
       es: "Visitar el sitio web del Hotel San José Matagalpa",
+    },
+  },
+
+  {
+    image: projectThree,
+    alt: {
+      en: "Screenshot of the INSESA website homepage",
+      es: "Captura de pantalla del sitio web de INSESA",
+    },
+    title: "INSESA",
+
+    description: {
+      en: "Corporate website for INSESA (Integral Security S.A.), a security company. It presents its physical and electronic security services, company information, client testimonials and contact details, with content managed through a headless CMS.",
+      es: "Sitio web corporativo de INSESA (Integral Security S.A.), una empresa de seguridad. Presenta sus servicios de seguridad física y electrónica, información de la empresa, testimonios de clientes y datos de contacto, con contenido administrado mediante un CMS headless.",
+    },
+
+    role: {
+      en: "Design & Development",
+      es: "Diseño y desarrollo",
+    },
+
+    stack: ["Astro", "TypeScript", "Tailwind CSS", "Sanity CMS"],
+
+    href: "https://integralsecurityni.com",
+    hrefAria: {
+      en: "Visit the INSESA website",
+      es: "Visitar el sitio web de INSESA",
     },
   },
 ];

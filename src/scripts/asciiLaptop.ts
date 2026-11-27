@@ -3,9 +3,9 @@
  * A tiny software 3D renderer: surface points -> rotate -> project -> z-buffer -> characters.
  */
 
-const COLS = 64;
-const ROWS = 34;
-const SCALE = 10.5; // rows per world unit
+const COLS = 96;
+const ROWS = 51;
+const SCALE = 15.75; // rows per world unit
 const CHAR_ASPECT = 0.6; // glyph width / height
 const CAM = 7;
 const RAMP = " .:-=+*#%@";
@@ -65,7 +65,7 @@ function rect(
 }
 
 function build() {
-  const step = 0.022;
+  const step = 0.015;
 
   // --- Base (keyboard deck) ---
   const deck = (x: number, z: number) => {
@@ -117,8 +117,8 @@ function build() {
   const x0 = (-totalCols * px) / 2;
   const yTop = 0.78 + (7 * px) / 2;
   const cell = (col: number, row: number, kind: number) => {
-    for (let dx = 0.01; dx < px; dx += 0.026) {
-      for (let dy = 0.01; dy < px; dy += 0.026) {
+    for (let dx = 0.01; dx < px; dx += 0.018) {
+      for (let dy = 0.01; dy < px; dy += 0.018) {
         const x = x0 + col * px + dx;
         const y = yTop - (row + 1) * px + dy;
         push(lid([x, y, 0.04]), lidN([0, 0, 1]), 1, kind, kind === 1 ? YELLOW : LAVENDER);
@@ -163,7 +163,7 @@ function build() {
       const len = Math.hypot(bx - ax, by - ay);
       const nx = -(by - ay) / len;
       const ny = (bx - ax) / len;
-      for (let t = 0; t <= 1; t += 0.012) {
+      for (let t = 0; t <= 1; t += 0.008) {
         for (const o of [-0.035, 0, 0.035]) {
           const u = ax + (bx - ax) * t + nx * o;
           const v = ay + (by - ay) * t + ny * o;

@@ -13,7 +13,7 @@ console.log(
 | (__/ -_)| / -_|_-<  _/ -_)
  \\___\\___||_\\___/__/\\__\\___|
 `,
-  "color:#c6f432;font-family:monospace",
+  "color:#7dd3fc;font-family:monospace",
 );
 console.log(
   isEs

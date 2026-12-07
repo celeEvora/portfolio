@@ -18,10 +18,10 @@ const { lang } = Astro.props;
       data-reveal-left
     >
       <p
-        class="tag-label text-xs uppercase tracking-[0.18em] text-accent-softblue font-mono font-semibold"
+        class="tag-label text-xs uppercase tracking-[0.18em] text-muted-foreground font-mono font-semibold"
       >
         {about.label[lang]}
-        <span class="animate-pulse text-accent-lavender"> _</span>
+        <span class="animate-pulse text-accent-cyan"> _</span>
       </p>
 
       <div>
@@ -35,7 +35,7 @@ const { lang } = Astro.props;
           {
             about.toolkit.map((category) => (
               <div>
-                <p class="text-[10px] font-medium uppercase tracking-widest text-accent-lavender/70 mb-2">
+                <p class="text-[10px] font-medium uppercase tracking-widest text-accent-cyan/70 mb-2">
                   {category.name}
                 </p>
                 <p class="text-sm text-muted-foreground leading-relaxed">
@@ -51,7 +51,7 @@ const { lang } = Astro.props;
     <div data-reveal>
       <h2 class="font-display text-4xl leading-tight sm:text-6xl">
         {about.headingStart[lang]}
-        <span class="text-accent-lavender"> {about.headingAccent[lang]}</span>
+        <span class="text-accent-cyan"> {about.headingAccent[lang]}</span>
       </h2>
 
       <div class="mt-10 text-muted-foreground">

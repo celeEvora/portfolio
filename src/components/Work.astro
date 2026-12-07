@@ -20,7 +20,7 @@ const { lang } = Astro.props;
   </div>
   <div
     aria-hidden="true"
-    class="pointer-events-none absolute bottom-20 right-0 h-72 w-72 rounded-full bg-accent-lavender/6 blur-[120px] hidden lg:block"
+    class="pointer-events-none absolute bottom-20 right-0 h-72 w-72 rounded-full bg-accent-cyan/6 blur-[120px] hidden lg:block"
   >
   </div>
   <div
@@ -31,10 +31,10 @@ const { lang } = Astro.props;
   <div class="relative mx-auto max-w-5xl px-6 lg:px-10">
     <div class="mb-20" data-reveal>
       <p
-        class="tag-label mb-4 text-xs uppercase tracking-[0.18em] text-accent-softblue font-mono font-semibold"
+        class="tag-label mb-4 text-xs uppercase tracking-[0.18em] text-muted-foreground font-mono font-semibold"
       >
         {projectsIntro.label[lang]}
-        <span class="text-accent-lavender animate-pulse"> _</span>
+        <span class="text-accent-cyan animate-pulse"> _</span>
       </p>
       <h2 class="font-display text-4xl sm:text-6xl">
         {projectsIntro.heading[lang]}
@@ -45,7 +45,7 @@ const { lang } = Astro.props;
         projects.map((project, index) => (
           <article
             data-reveal
-            class={`grid items-center gap-9 lg:grid-cols-2 lg:gap-16 ${index % 2 ? "lg:[&>*:first-child]:order-2 [&>*:first-child]:bg-accent-lavender/10 " : ""}`}
+            class={`grid items-center gap-9 lg:grid-cols-2 lg:gap-16 ${index % 2 ? "lg:[&>*:first-child]:order-2 [&>*:first-child]:bg-accent-cyan/10 " : ""}`}
           >
             <div data-tilt class="group relative overflow-hidden rounded-md border border-border">
               <Image
@@ -63,12 +63,12 @@ const { lang } = Astro.props;
               <p class="mt-5 max-w-lg leading-7 text-muted-foreground">
                 {project.description[lang]}
               </p>
-              <p class="mt-5 text-sm text-accent-lavender font-mono">
+              <p class="mt-5 text-sm text-accent-cyan font-mono">
                 {project.role[lang]}
               </p>
               <div class="mt-7 flex flex-wrap gap-2">
                 {project.stack.map((tech) => (
-                  <span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-muted-foreground transition hover:border-accent-softblue/50 hover:text-foreground">
+                  <span class="rounded-full border border-border bg-surface/50 px-3 py-1.5 text-xs text-muted-foreground transition hover:border-muted-foreground/50 hover:text-foreground">
                     {tech}
                   </span>
                 ))}

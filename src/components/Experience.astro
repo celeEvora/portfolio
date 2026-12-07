@@ -24,14 +24,14 @@ function getFocusLabel(item: FocusItem): string {
 >
   <div class="mx-auto w-full max-w-5xl px-6 lg:px-10" data-reveal>
     <p
-      class="tag-label text-xs uppercase tracking-[0.18em] text-accent-softblue font-mono font-semibold"
+      class="tag-label text-xs uppercase tracking-[0.18em] text-muted-foreground font-mono font-semibold"
     >
       {experienceIntro.label[lang]}
-      <span class="animate-pulse text-accent-lavender"> _</span>
+      <span class="animate-pulse text-accent-cyan"> _</span>
     </p>
     <h2 class="font-display text-4xl leading-tight sm:text-6xl">
       {experienceIntro.headingStart[lang]}{" "}
-      <span class="text-accent-lavender"
+      <span class="text-accent-cyan"
         >{experienceIntro.headingAccent[lang]}</span
       >
     </h2>
@@ -47,7 +47,7 @@ function getFocusLabel(item: FocusItem): string {
         class="absolute top-2 bottom-2 left-0 w-px origin-top"
         style={{
           backgroundImage:
-            "linear-gradient(180deg, var(--accent-cyan), var(--accent-turquoise), var(--accent-lavender))",
+            "linear-gradient(180deg, var(--accent-cyan), var(--accent-cyan), var(--accent-cyan))",
         }}
       >
       </div>
@@ -59,7 +59,7 @@ function getFocusLabel(item: FocusItem): string {
               <article class="group relative -ml-8 rounded-lg px-8 py-4 transition-colors duration-500 hover:bg-surface/50 sm:-ml-12 sm:px-12">
                 <span
                   aria-hidden="true"
-                  class="absolute top-8 left-0 h-2 w-2 translate-x-[-3.5px] rounded-full bg-accent-turquoise lg:bg-elevated ring-1 ring-border transition-all duration-500 group-hover:bg-accent-turquoise group-hover:shadow-[0_0_14px_var(--accent)]"
+                  class="absolute top-8 left-0 h-2 w-2 translate-x-[-3.5px] rounded-full bg-accent-cyan lg:bg-elevated ring-1 ring-border transition-all duration-500 group-hover:bg-accent-cyan group-hover:shadow-[0_0_14px_var(--accent)]"
                 />
                 <span
                   aria-hidden="true"
@@ -74,7 +74,7 @@ function getFocusLabel(item: FocusItem): string {
                 <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[0.82rem] text-muted-foreground">
                   {item.focus.map((f) => (
                     <li class="flex items-center gap-2">
-                      <span class="h-1 w-1 rounded-full bg-accent-softblue/60" />
+                      <span class="h-1 w-1 rounded-full bg-muted-foreground/60" />
                       {getFocusLabel(f)}
                     </li>
                   ))}

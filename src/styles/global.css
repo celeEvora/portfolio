@@ -16,9 +16,6 @@
   --color-primary-foreground: var(--primary-foreground);
 
   --color-accent-cyan: var(--accent-cyan);
-  --color-accent-turquoise: var(--accent-turquoise);
-  --color-accent-softblue: var(--accent-softblue);
-  --color-accent-lavender: var(--accent-lavender);
 
   --color-border: var(--border);
 
@@ -30,25 +27,22 @@
 :root {
   --radius: 0.5rem;
 
-  --background: oklch(0.11 0.05 295);
-  --surface: oklch(0.15 0.05 295);
-  --elevated: oklch(0.19 0.05 295);
+  --background: oklch(0.11 0.05 258);
+  --surface: oklch(0.15 0.05 258);
+  --elevated: oklch(0.19 0.05 258);
   --foreground: oklch(0.966 0.005 233);
-  --muted: oklch(0.19 0.05 295);
-  --muted-foreground: oklch(0.74 0.04 290);
+  --muted: oklch(0.19 0.05 258);
+  --muted-foreground: oklch(0.74 0.04 250);
 
-  /* One loud accent (celeste) plus a soft lavender as the secondary. */
+  /* Single accent (celeste). */
   --accent: oklch(0.86 0.12 215);
-  --primary-foreground: oklch(0.15 0.04 295);
+  --primary-foreground: oklch(0.15 0.04 258);
   --accent-cyan: var(--accent);
-  --accent-turquoise: var(--accent);
-  --accent-lavender: oklch(0.72 0.17 300);
-  --accent-softblue: oklch(0.78 0.04 250);
 
-  --border: oklch(0.5 0.1 295 / 22%);
+  --border: oklch(0.5 0.08 250 / 22%);
 
   --gradient-accent: linear-gradient(90deg, var(--accent), var(--accent));
-  --shadow-elevated: 0 24px 80px -32px oklch(0.05 0.04 295 / 90%);
+  --shadow-elevated: 0 24px 80px -32px oklch(0.05 0.04 258 / 90%);
 
   --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -72,7 +66,7 @@
   }
 
   ::selection {
-    background: var(--accent-lavender);
+    background: var(--accent);
     color: var(--primary-foreground);
   }
 
@@ -88,15 +82,15 @@
     background-image:
       repeating-linear-gradient(
         0deg,
-        oklch(0.5 0.1 295 / 10%) 0,
-        oklch(0.5 0.1 295 / 10%) 1px,
+        oklch(0.5 0.08 250 / 10%) 0,
+        oklch(0.5 0.08 250 / 10%) 1px,
         transparent 1px,
         transparent 72px
       ),
       repeating-linear-gradient(
         90deg,
-        oklch(0.5 0.1 295 / 10%) 0,
-        oklch(0.5 0.1 295 / 10%) 1px,
+        oklch(0.5 0.08 250 / 10%) 0,
+        oklch(0.5 0.08 250 / 10%) 1px,
         transparent 1px,
         transparent 72px
       );
@@ -136,12 +130,12 @@
 /* [ bracketed ] terminal-style labels */
 .tag-label::before {
   content: "[ ";
-  color: var(--accent-lavender);
+  color: var(--accent);
 }
 
 .tag-label::after {
   content: " ]";
-  color: var(--accent-lavender);
+  color: var(--accent);
 }
 
 /* Film grain overlay */

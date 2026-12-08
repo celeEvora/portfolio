@@ -25,7 +25,7 @@ const switchUrl =
 
 <header
   id="header"
-  class="fixed inset-x-0 top-0 z-40 transition-all duration-500 border-b border-transparent"
+  class="fixed inset-x-0 top-0 z-40 transition-[background-color,border-color] duration-500 border-b border-transparent"
 >
   <nav
     aria-label="Main"
@@ -86,6 +86,7 @@ const switchUrl =
 <style>
   .scrolled {
     background-color: color-mix(in oklab, var(--background) 72%, transparent);
+    -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid color-mix(in oklab, var(--foreground) 8%, transparent);
   }

@@ -36,6 +36,19 @@ if (finePointer && !reducedMotion) {
   let my = 0;
   let rx = 0;
   let ry = 0;
+  let ticking = false;
+
+  // Only animate while the ring is catching up; idle = zero work per frame.
+  const tick = () => {
+    rx += (mx - rx) * 0.18;
+    ry += (my - ry) * 0.18;
+    ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
+    if (Math.abs(mx - rx) > 0.1 || Math.abs(my - ry) > 0.1) {
+      requestAnimationFrame(tick);
+    } else {
+      ticking = false;
+    }
+  };
 
   window.addEventListener(
     "mousemove",
@@ -54,6 +67,10 @@ if (finePointer && !reducedMotion) {
         "is-hover",
         !!target?.closest("a, button, [data-tilt]"),
       );
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(tick);
+      }
     },
     { passive: true },
   );
@@ -63,23 +80,20 @@ if (finePointer && !reducedMotion) {
     ring.classList.remove("is-visible");
   });
 
-  const tick = () => {
-    rx += (mx - rx) * 0.18;
-    ry += (my - ry) * 0.18;
-    ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
-    requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-
   // Magnetic buttons
   document.querySelectorAll<HTMLElement>("[data-magnetic]").forEach((el) => {
+    let raf = 0;
     el.addEventListener("mousemove", (e) => {
-      const r = el.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width / 2);
-      const dy = e.clientY - (r.top + r.height / 2);
-      el.style.transform = `translate(${dx * 0.25}px, ${dy * 0.35}px)`;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = el.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height / 2);
+        el.style.transform = `translate3d(${dx * 0.25}px, ${dy * 0.35}px, 0)`;
+      });
     });
     el.addEventListener("mouseleave", () => {
+      cancelAnimationFrame(raf);
       el.style.transform = "";
     });
   });
